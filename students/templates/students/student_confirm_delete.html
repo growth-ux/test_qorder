@@ -1,0 +1,44 @@
+{% extends "students/base.html" %}
+
+{% block title %}Delete Student - Student Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Delete Student</h2>
+    <a href="{% url 'students:list' %}" class="btn btn-outline-secondary">Back to List</a>
+</div>
+
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Confirm Deletion</h4>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete the following student?</p>
+        <table class="table">
+            <tr>
+                <th>Student ID:</th>
+                <td>{{ student.student_id }}</td>
+            </tr>
+            <tr>
+                <th>Name:</th>
+                <td>{{ student.name }}</td>
+            </tr>
+            <tr>
+                <th>Email:</th>
+                <td>{{ student.email }}</td>
+            </tr>
+            <tr>
+                <th>Enrollment Date:</th>
+                <td>{{ student.enrollment_date }}</td>
+            </tr>
+        </table>
+        <p class="text-danger fw-bold">This action cannot be undone.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'students:detail' student.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

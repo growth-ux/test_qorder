@@ -1,0 +1,77 @@
+{% extends "students/base.html" %}
+
+{% block title %}{{ student.name }} - Student Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Student Details</h2>
+    <div>
+        <a href="{% url 'students:update' student.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'students:delete' student.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'students:list' %}" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">{{ student.student_id }} - {{ student.name }}</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-end" style="width: 40%;">Student ID:</th>
+                        <td>{{ student.student_id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Name:</th>
+                        <td>{{ student.name }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Gender:</th>
+                        <td>{{ student.get_gender_display }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Date of Birth:</th>
+                        <td>{{ student.birth_date }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Status:</th>
+                        <td>
+                            {% if student.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr>
+                        <th class="text-end" style="width: 40%;">Email:</th>
+                        <td><a href="mailto:{{ student.email }}">{{ student.email }}</a></td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Phone:</th>
+                        <td>{{ student.phone }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Address:</th>
+                        <td>{{ student.address|default:"N/A" }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-end">Enrollment Date:</th>
+                        <td>{{ student.enrollment_date }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer text-muted">
+        Created: {{ student.created_at|date:"M d, Y H:i" }} | Updated: {{ student.updated_at|date:"M d, Y H:i" }}
+    </div>
+</div>
+{% endblock %}
